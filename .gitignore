@@ -1,0 +1,5 @@
+# Ignore api folder 
+api/
+
+# Ignore pgdata folder
+pgdata/

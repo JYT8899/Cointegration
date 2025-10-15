@@ -1,0 +1,11 @@
+name: cointegration
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - statsmodels
+  - matplotlib
+  # add any other needed packages here
