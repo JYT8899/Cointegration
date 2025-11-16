@@ -87,6 +87,13 @@ select * from companies;
 select count(*) from companies;
 
 
+SELECT *
+FROM stock_per_day
+WHERE date BETWEEN '2024-01-01' AND '2025-01-01';
+
+select current_date - 365;
+
+
 select 
     c.id as company_id,
     c.symbol,
@@ -114,3 +121,15 @@ FROM(
     order by c.id)
     
 
+-- Antall sektor i S%P 500 data 
+with sector AS (
+    SELECT DISTINCT gics_sector, symbol
+    FROM companies
+) 
+select 
+    DISTINCT
+    s.*,
+    COUNT(s.symbol) OVER (PARTITION BY s.gics_sector) AS sector_count
+from sector s
+ORDER BY s.gics_sector ASC, s.symbol ASC 
+;
